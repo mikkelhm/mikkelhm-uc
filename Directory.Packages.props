@@ -10,10 +10,10 @@
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Umbraco.Cloud.Cms" Version="18.0.3" />
     <PackageVersion Include="Umbraco.Cloud.StorageProviders.AzureBlob" Version="18.0.0" />
-    <PackageVersion Include="Umbraco.Cms" Version="18.3.1" />
-    <PackageVersion Include="Umbraco.Cms.Core" Version="18.3.1" />
-    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="18.3.1" />
-    <PackageVersion Include="Umbraco.Cms.Infrastructure" Version="18.3.1" />
+    <PackageVersion Include="Umbraco.Cms" Version="18.3.2" />
+    <PackageVersion Include="Umbraco.Cms.Core" Version="18.3.2" />
+    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="18.3.2" />
+    <PackageVersion Include="Umbraco.Cms.Infrastructure" Version="18.3.2" />
     <PackageVersion Include="Umbraco.Deploy.Cloud" Version="18.1.1" />
     <PackageVersion Include="Umbraco.Forms" Version="18.2.2" />
     <PackageVersion Include="Umbraco.Forms.Deploy" Version="18.0.1" />
