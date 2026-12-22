@@ -11,7 +11,7 @@ This is an Umbraco Cloud CMS project built with .NET 10.0. The solution consists
 - **Mikkelhm.Models** - ModelsBuilder-generated strongly typed content models (`*.generated.cs`). Umbraco regenerates them on boot and when doc types change, so commit them together with the matching `.uda` changes
 - **tests/Mikkelhm.Core.Tests** - xUnit + NSubstitute tests for Core (run `dotnet test src/Mikkelhm.sln`). `tests/Mikkelhm.Web.Scripts` holds `node --test` tests for frontend scripts (run `node --test "tests/Mikkelhm.Web.Scripts/**/*.test.js"`)
 
-The project uses Umbraco CMS v18.2.0 with Umbraco Cloud v18.0.3, Deploy v18.1.1, and Forms v18.1.3 packages for content management and deployment.
+The project uses Umbraco CMS v18.4.0 with Umbraco Cloud v18.0.6, Deploy v18.3.0, and Forms v18.3.2 packages for content management and deployment.
 
 ## Common Development Commands
 
@@ -92,14 +92,14 @@ The solution has three projects with a clear separation of concerns:
 
 ## Site Structure
 
-Four independent subsites, each a root `Website` node (Generic doc type, no template) with its own home page. No hostnames are bound, so the root URL `/` returns 404 locally and on Cloud (known, accepted).
+Four independent subsites, each a root `Website` node (Generic doc type, no template) with its own home page. On the live site each home page has its own hostname. Locally no hostnames are bound. The root URL `/` therefore returns 404 locally and on `mikkelhm.euwest01.umbraco.io` (known, accepted), where the subsites use the paths in the Local URL column.
 
-| Subsite | Tree | Document types | Templates | URL |
-|---------|------|----------------|-----------|-----|
-| Blog | Blog → Home → Archive → 81 posts | `blogHome`, `blogPostRepository` (collection), `blogPost` | `BlogMaster` (layout) → `BlogHome`, `BlogPost` | `/home/`, `/home/archive/<post>/` |
-| Asta | Asta → Home → Photos → 7 photos | `astaHome`, `astaPhotoGallery` (collection), `astaPhoto` | `AstaHome` only | Not routable locally: its Home collides with Blog's `/home/` |
-| Ellabm | Ellabm → Ellas Fest → Galleri, Admin | `ellabmHome`, `ellabmGallery`, `ellabmAdmin` | `EllabmHome`, `EllabmGallery`, `EllabmAdmin` | `/ellas-fest/`, `/ellas-fest/galleri/`, `/ellas-fest/admin/` |
-| Cloud Alerts | CloudAlertsSite → Cloud Alerts → alert items | `cloudAlertsHome` (collection), `cloudAlert` | `CloudAlertsHome` | `/cloud-alerts/` (filters via query string) |
+| Subsite | Tree | Document types | Templates | Live hostname | Local URL |
+|---------|------|----------------|-----------|-----|-----|
+| Blog | Blog → Home → Archive → 81 posts | `blogHome`, `blogPostRepository` (collection), `blogPost` | `BlogMaster` (layout) → `BlogHome`, `BlogPost` | `www.mikkelhm.dk`, `mikkelhm.dk` | `/home/`, `/home/archive/<post>/` |
+| Asta | Asta → Home → Photos → 7 photos | `astaHome`, `astaPhotoGallery` (collection), `astaPhoto` | `AstaHome` only | `www.astabm.dk` | Not routable locally: its Home collides with Blog's `/home/` |
+| Ellabm | Ellabm → Ellas Fest → Galleri, Admin | `ellabmHome`, `ellabmGallery`, `ellabmAdmin` | `EllabmHome`, `EllabmGallery`, `EllabmAdmin` | `www.ellabm.dk` | `/ellas-fest/`, `/ellas-fest/galleri/`, `/ellas-fest/admin/` |
+| Cloud Alerts | CloudAlertsSite → Cloud Alerts → alert items | `cloudAlertsHome` (collection), `cloudAlert` | `CloudAlertsHome` | `www.h-madsen.dk` | `/cloud-alerts/` (filters via query string) |
 
 - **Shared**: `website` (root node) and `sEOSection` (element type used as a composition by the Blog doc types), both in the `Generic` doc type folder.
 - **Ellabm API**: `src/Mikkelhm.Web/Controllers/EllabmApiController.cs` at `umbraco/api/ellabm`: `POST upload`, `GET photos`, `DELETE photos/{id}`. It backs the photo upload, slideshow and admin pages.
